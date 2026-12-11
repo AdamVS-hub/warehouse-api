@@ -5,7 +5,14 @@ const { readData, writeData} = require('../storage');
 
 router.get('/', async (req, res) => {
     const data = await readData('products');
-    return res.status(200).json(data);
+    if (!req.query.category){
+        return res.status(200).json(data);
+    }
+    const {category} = req.query
+    const wanted = category.toLowerCase()
+    const categoryData = data.filter((p) => p.category.toLowerCase() === wanted)
+    return res.status(200).json(categoryData);
+
 });
 router.post('/', async (req, res) => {
     if (req.body === undefined || req.body === null){
@@ -15,11 +22,11 @@ router.post('/', async (req, res) => {
     if (!name || !sku || !category || unitPrice === undefined || reorderLevel === undefined) {
         return res.status(400).json({error: "Missing required fields"});
     }
-    if (typeof unitPrice !== "number" || typeof reorderLevel !== "number" ){
+    if (typeof unitPrice !== "number" || typeof reorderLevel !== "number" || typeof name !== "string" || typeof sku !== "string" || typeof category !== "string"){
         return res.status(400).json({error: "type error"})
     }
     if (unitPrice < 0 || reorderLevel< 0){
-        return res.status(400).json({error: "price or reorderLevel cant be negative"});
+        return res.status(400).json({error: "price or reorderLevel can't be negative"});
     }
     const data = await readData('products');
     for (const product of data) {
