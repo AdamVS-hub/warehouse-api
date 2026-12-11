@@ -1,0 +1,18 @@
+[
+  {
+    "productId": "20b7eba3-c88a-466f-9866-725999585b6b",
+    "name": " cello pen",
+    "sku": "cello-001",
+    "category": "pen",
+    "unitPrice": 20,
+    "reorderLevel": 400
+  },
+  {
+    "productId": "d0ddfc13-7c0b-4c40-bc85-95edc0142f4d",
+    "name": " classmates notebook 16*10",
+    "sku": "notebook-012",
+    "category": "notebook",
+    "unitPrice": 55,
+    "reorderLevel": 350
+  }
+]
