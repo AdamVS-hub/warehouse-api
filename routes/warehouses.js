@@ -16,6 +16,11 @@ router.post("/", async (req, res) => {
     if (!name || !location || !status){
         return res.status(400).json({error: "missing required field/fields"});
     }
+    const allowedStatuses = ["active", "inactive"];
+    if (!allowedStatuses.includes(status)){
+        return res.status(400).json({error: `status must be "active" or "inactive"`});
+    }
+
     const data = await readData('warehouses');
     const newWarehouse = {
         warehouseId: crypto.randomUUID(),

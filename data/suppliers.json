@@ -1,0 +1,16 @@
+[
+  {
+    "supplierId": "f8ea20f9-e920-4f60-bf31-470fcd10d075",
+    "name": "Tata Ltd",
+    "email": "tataltd@gmail.com",
+    "phone": "0484876523",
+    "address": "blue valley nagar, LG road, kerala"
+  },
+  {
+    "supplierId": "96ea5fba-f221-4aad-a0fb-a824b0cb55d1",
+    "name": "IKEA Ltd",
+    "email": "ikeaIndia@gmail.com",
+    "phone": "0485587690",
+    "address": "ganga nagar, chennai, TamilNadu"
+  }
+]
