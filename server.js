@@ -5,6 +5,7 @@ const productsRouter = require('./routes/products');
 const suppliersRouter = require('./routes/suppliers');
 const warehousesRouter = require('./routes/warehouses');
 const stocksRouter = require('./routes/stock');
+const purchaseOrdersRouter = require('./routes/purchaseOrders');
 
 const app = express();
 const server = http.createServer(app);
@@ -14,6 +15,7 @@ app.use('/api/products', productsRouter);
 app.use('/api/suppliers', suppliersRouter);
 app.use('/api/warehouses', warehousesRouter);
 app.use('/api/stock', stocksRouter);
+app.use('/api/purchase-orders', purchaseOrdersRouter);
 
 app.get('/', (req, res) => {
   res.json({ message: 'Warehouse API is running' });
